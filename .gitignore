@@ -1,0 +1,7 @@
+# full US Accidents file (3 GB) - never commit
+data/
+US_Accidents_March23.csv
+*.zip
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/

@@ -1,0 +1,15 @@
+name: dm1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - ipykernel
+  - pip
+  - pip:
+      - "starvers @ git+https://github.com/AllStarsAT/starvers.git"

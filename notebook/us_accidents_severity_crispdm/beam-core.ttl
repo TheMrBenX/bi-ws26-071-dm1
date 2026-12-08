@@ -1,0 +1,403 @@
+@prefix agento: <http://w3id.org/agentic-ai/onto#>.
+@prefix beam: <http://w3id.org/beam/core#>.
+@prefix beamr: <http://w3id.org/beam/risk#>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix easy-ai: <https://kastle-lab.org/easy-ai2/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix pplan: <http://purl.org/net/p-plan#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix qudt: <http://qudt.org/schema/qudt/>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix vann: <http://purl.org/vocab/vann/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# ---------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------
+<http://w3id.org/beam/core#> a owl:Ontology ;
+    dct:title "The BEAM ontology"@en ;
+    dct:description "An ontology to describe the core components of AI systems based on an extended/adapted version of Boxology: Boxology's Extended Annotation Model (BEAM)."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-10-22"^^xsd:date ;
+    vann:preferredNamespacePrefix "beam" ;
+    vann:preferredNamespaceUri "http://w3id.org/beam/core#" ;
+    owl:versionInfo "1.0.0-alpha" .
+
+# ---------------------------------------------------------------
+# Classes: elements of an AI system
+# ---------------------------------------------------------------
+beam:Element a owl:Class ;
+    rdfs:label "Element"@en ;
+    rdfs:comment "Any component of an AI system: a system, resource, process or agent."@en .
+
+	beam:System a owl:Class ;
+	    rdfs:label "System"@en ;
+	    rdfs:subClassOf beam:Element, pplan:Plan ;
+	    rdfs:comment "An AI system, composed of resources, processes and agents."@en .
+
+	beam:Resource a owl:Class ;
+	    rdfs:label "Resource"@en ;
+	    rdfs:subClassOf beam:Element, pplan:Variable ;
+	    rdfs:comment "An element used or produced by processes, such as data or models."@en .
+
+		beam:Instance a owl:Class ;
+		    rdfs:label "Instance"@en ;
+		    rdfs:subClassOf beam:Resource, easy-ai:Artifact ;
+		    rdfs:comment "A concrete resource that can be used or produced by processes."@en .
+
+			beam:Data a owl:Class ;
+			    rdfs:label "Data"@en ;
+			    rdfs:subClassOf beam:Instance ;
+			    rdfs:comment "A data resource, such as a dataset or a set of predictions."@en .
+
+			beam:Symbol a owl:Class ;
+			    rdfs:label "Symbol"@en ;
+			    rdfs:subClassOf beam:Instance ;
+			    rdfs:comment "A symbolic resource, such as a label, identifier or term."@en .
+
+		beam:Model a owl:Class ;
+		    rdfs:label "Model"@en ;
+		    rdfs:subClassOf beam:Resource, easy-ai:Model ;
+		    rdfs:comment "A model resource, such as a trained predictor."@en .
+
+			beam:SemanticModel a owl:Class ;
+			    rdfs:label "Semantic Model"@en ;
+			    rdfs:subClassOf beam:Model ;
+			    rdfs:comment "A model that represents knowledge in a formal or symbolic way."@en .
+
+			beam:StatisticalModel a owl:Class ;
+			    rdfs:label "Statistical Model"@en ;
+			    rdfs:subClassOf beam:Model ;
+			    rdfs:comment "A model that represents data using statistical or probabilistic methods."@en .
+
+		beam:Tool a owl:Class ;
+		    rdfs:label "Tool"@en ;
+            rdfs:subClassOf agento:Tool ;
+		    rdfs:subClassOf beam:Resource ;
+		    rdfs:comment "A resource, such as software or a library, used by processes."@en .
+
+	beam:Process a owl:Class ;
+	    rdfs:label "Process"@en ;
+	    rdfs:subClassOf beam:Element, easy-ai:Process, pplan:Step ;
+	    rdfs:comment "An element that transforms, generates or infers resources."@en .
+
+		beam:Generate a owl:Class ;
+		    rdfs:label "Generate"@en ;
+		    rdfs:subClassOf beam:Process ;
+		    rdfs:comment "A process that creates new resources."@en .
+
+			beam:Train a owl:Class ;
+			    rdfs:label "Train"@en ;
+			    rdfs:subClassOf beam:Generate ;
+			    rdfs:comment "A process that fits a model to data."@en .
+
+			beam:Engineer a owl:Class ;
+			    rdfs:label "Engineer"@en ;
+			    rdfs:subClassOf beam:Generate ;
+			    rdfs:comment "A process that designs or constructs a resource, such as features or a pipeline."@en .
+
+		beam:Transform a owl:Class ;
+		    rdfs:label "Transform"@en ;
+		    rdfs:subClassOf beam:Process ;
+		    rdfs:comment "A process that changes resources into other resources, such as cleaning or splitting data."@en .
+
+		beam:Infer a owl:Class ;
+		    rdfs:label "Infer"@en ;
+		    rdfs:subClassOf beam:Process ;
+		    rdfs:comment "A process that applies a model to data to produce predictions or other outputs."@en .
+
+	beam:Agent a owl:Class ;
+	    rdfs:label "Agent"@en ;
+	    rdfs:subClassOf beam:Element, easy-ai:Actor, prov:Agent, pplan:Agent ;
+	    rdfs:comment "An actor, human or software, that takes part in processes."@en .
+
+beam:Note a owl:Class ;
+    rdfs:label "Note"@en ;
+    rdfs:comment "A class to hold information about custom annotations to System, Process and Resource elements of AI systems as part of BEAM notation."@en .
+
+beam:DesignPattern a owl:Class ;
+    rdfs:label "Design Pattern"@en ;
+    rdfs:subClassOf beam:Element ;
+    skos:altLabel "Motif"@en ;
+    rdfs:comment "A class to hold information about Design Patterns (sometimes called Motifs), which are recurring patterns of processes and resources in AI systems."@en .
+
+# ---------------------------------------------------------------
+# Classes: project, objectives, criteria, risk and results
+# ---------------------------------------------------------------
+beam:Project a owl:Class ;
+    rdfs:subClassOf beam:Context ;
+    rdfs:label "Project"@en ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about a project, which may contain multiple systems."@en .
+
+beam:Context a owl:Class ;
+    rdfs:label "Context"@en ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about the context of a project, which may include stakeholders, objectives, criteria and risks."@en .
+
+beam:Stakeholder a owl:Class ;
+    rdfs:label "Stakeholder"@en ;
+    rdfs:subClassOf foaf:Agent, beam:Context ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about a stakeholder, which may be a person or an organization."@en .
+
+beam:BusinessObjective a owl:Class ;
+    rdfs:label "Business Objective"@en ;
+    rdfs:subClassOf agento:Goal, beam:Context ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about a business objective, which may be supported by one or more technical objectives."@en .
+
+beam:TechnicalObjective a owl:Class ;
+    rdfs:label "Technical Objective"@en ;
+    rdfs:subClassOf agento:Objective, beam:Context ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about a technical objective, which may support one or more business objectives."@en .
+
+beam:SuccessCriteria a owl:Class ;
+    rdfs:label "Success Criteria"@en ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about success criteria, which may be associated with one or more business or technical objectives."@en .
+
+beam:EvaluationMetric a owl:Class ;
+    rdfs:label "Evaluation Metric"@en ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about evaluation metrics, which may be associated with one or more success criteria."@en .
+
+beam:EvaluationResult a owl:Class ;
+    rdfs:label "Evaluation Result"@en ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "A class to hold information about evaluation results, which may be evaluated against one or more success criteria."@en .
+
+# Imported from the BEAM risk module; declared here for reference.
+beamr:Risk a owl:Class .
+
+# ---------------------------------------------------------------
+# Object properties: structure of a system
+# ---------------------------------------------------------------
+beam:hasStakeholder a owl:ObjectProperty ;
+    rdfs:label "has stakeholder"@en ;
+    rdfs:domain beam:Project ;
+    rdfs:range beam:Stakeholder ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a project to its stakeholders."@en .
+
+beam:hasBusinessObjective a owl:ObjectProperty ;
+    rdfs:label "has business objective"@en ;
+    rdfs:domain beam:Project ;
+    rdfs:range beam:BusinessObjective ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a project to its business objectives."@en .
+
+beam:hasTechnicalObjective a owl:ObjectProperty ;
+    rdfs:label "has technical objective"@en ;
+    rdfs:domain beam:System ;
+    rdfs:range beam:TechnicalObjective ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a system to its technical objectives."@en .
+
+beam:hasSystem a owl:ObjectProperty ;
+    rdfs:label "has system"@en ;
+    rdfs:domain beam:Project ;
+    rdfs:range beam:System ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a project to the systems it contains."@en .
+
+beam:hasTechnicalRisk a owl:ObjectProperty ;
+    rdfs:label "has technical risk"@en ;
+    rdfs:domain beam:Element ;
+    rdfs:range beamr:Risk ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates an Element (e.g., a System or Process) to the technical risks it faces."@en .
+
+beam:contain a owl:TransitiveProperty ;
+    rdfs:label "contain"@en ;
+    rdfs:domain beam:Element ;
+    rdfs:range beam:Element ;
+    rdfs:comment "Relates an element to the elements it contains. Transitive."@en .
+
+    beam:hasElement a owl:ObjectProperty ;
+        rdfs:label "has element"@en ;
+        rdfs:subPropertyOf beam:contain ;
+        rdfs:domain beam:System ;
+        rdfs:range beam:Element ;
+        rdfs:comment "Relates a System to the Elements it contains."@en .
+
+        beam:hasResource a owl:ObjectProperty ;
+            rdfs:label "has resource"@en ;
+            rdfs:subPropertyOf beam:hasElement ;
+            rdfs:domain beam:System ;
+            rdfs:range beam:Resource ;
+            rdfs:comment "Relates a system to its resources."@en .
+
+            beam:hasData a owl:ObjectProperty ;
+                rdfs:label "has data"@en ;
+                rdfs:subPropertyOf beam:hasResource ;
+                rdfs:domain beam:System ;
+                rdfs:range beam:Data ;
+                dct:created "2026-10-22"^^xsd:date ;
+                rdfs:comment "Relates a system to its data resources."@en .
+
+            beam:hasModel a owl:ObjectProperty ;
+                rdfs:label "has model"@en ;
+                rdfs:subPropertyOf beam:hasResource ;
+                rdfs:domain beam:System ;
+                rdfs:range beam:Model ;
+                dct:created "2026-10-22"^^xsd:date ;
+                rdfs:comment "Relates a system to its model resources."@en .
+
+        beam:hasProcess a owl:ObjectProperty ;
+            rdfs:label "has process"@en ;
+            rdfs:subPropertyOf beam:hasElement ;
+            rdfs:domain beam:System ;
+            rdfs:range beam:Process ;
+            rdfs:comment "Relates a system to its processes."@en .
+
+        beam:hasAgent a owl:ObjectProperty ;
+            rdfs:label "has agent"@en ;
+            rdfs:subPropertyOf beam:hasElement ;
+            rdfs:domain beam:System ;
+            rdfs:range beam:Agent ;
+            rdfs:comment "Relates a system to its agents."@en .
+
+beam:note a owl:ObjectProperty ;
+    rdfs:label "note"@en ;
+    rdfs:domain beam:Element ;
+    rdfs:range beam:Note ;
+    rdfs:comment "Relates an element to a note that annotates it."@en .
+
+# ---------------------------------------------------------------
+# Object properties: objectives, criteria and measurements
+# ---------------------------------------------------------------
+beam:successCriteria a owl:ObjectProperty ;
+    rdfs:label "success criteria"@en ;
+    rdfs:domain [ a owl:Class ;
+                  owl:unionOf ( beam:BusinessObjective beam:TechnicalObjective beamr:Risk ) ] ;
+    rdfs:range beam:SuccessCriteria ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a business or technical objective to the success criteria it must meet, or a risk to the success criteria that show it is under control."@en .
+
+beam:contributesTo a owl:ObjectProperty ;
+    rdfs:label "contributes to"@en ;
+    rdfs:domain beam:TechnicalObjective ;
+    rdfs:range beam:BusinessObjective ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a technical objective to the business objective it supports."@en .
+
+beam:evaluationMetric a owl:ObjectProperty ;
+    rdfs:label "evaluation metric"@en ;
+    rdfs:domain beam:SuccessCriteria ;
+    rdfs:range beam:EvaluationMetric ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates success criteria to the metrics used to evaluate them. Objectives and risks reach their metrics through their success criteria."@en .
+
+beam:evaluatedAgainst a owl:ObjectProperty ;
+    rdfs:label "evaluated against"@en ;
+    rdfs:domain beam:EvaluationResult ;
+    rdfs:range beam:SuccessCriteria ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates an evaluation result to the success criteria it was checked against."@en .
+
+beam:threshold a owl:ObjectProperty ;
+    rdfs:label "threshold"@en ;
+    rdfs:domain beam:EvaluationMetric ;
+    rdfs:range qudt:QuantityValue ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates a metric or risk to the threshold value it is measured against."@en .
+
+beam:measuredValue a owl:ObjectProperty ;
+    rdfs:label "measured value"@en ;
+    rdfs:domain beam:EvaluationResult ;
+    rdfs:range qudt:QuantityValue ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Relates an evaluation result to the value measured for it."@en .
+
+# ---------------------------------------------------------------
+# Object properties: processes and resources
+# ---------------------------------------------------------------
+beam:inform a owl:TransitiveProperty ;
+    rdfs:label "inform"@en ;
+    rdfs:domain beam:Process ;
+    rdfs:range beam:Process ;
+    rdfs:comment "Relates a process to a later process it informs. Transitive."@en .
+
+beam:use a owl:ObjectProperty ;
+    rdfs:label "use"@en ;
+    rdfs:domain beam:Process ;
+    rdfs:range beam:Resource ;
+    owl:inverseOf beam:usedBy ;
+    rdfs:comment "Relates a process to a resource it uses as input. Inverse of usedBy."@en .
+
+beam:usedBy a owl:ObjectProperty ;
+    rdfs:label "used by"@en ;
+    rdfs:domain beam:Resource ;
+    rdfs:range beam:Process ;
+    rdfs:comment "Relates a resource to a process that uses it. Inverse of use."@en .
+
+beam:produce a owl:ObjectProperty ;
+    rdfs:label "produce"@en ;
+    rdfs:domain beam:Process ;
+    rdfs:range beam:Resource ;
+    owl:inverseOf beam:producedBy ;
+    rdfs:comment "Relates a process to a resource it produces as output. Inverse of producedBy."@en .
+
+beam:producedBy a owl:ObjectProperty ;
+    rdfs:label "produced by"@en ;
+    rdfs:domain beam:Resource ;
+    rdfs:range beam:Process ;
+    rdfs:comment "Relates a resource to the process that produced it. Inverse of produce."@en .
+
+beam:participatedIn a owl:ObjectProperty ;
+    rdfs:label "participated in"@en ;
+    rdfs:domain beam:Agent ;
+    rdfs:range beam:Process ;
+    rdfs:comment "Relates an agent to a process it took part in."@en .
+
+beam:context a owl:ObjectProperty ;
+    rdfs:label "context"@en ;
+    rdfs:domain beam:System ;
+    rdfs:range beam:Context ;
+    rdfs:comment "The context in which a system operates."@en .
+
+beam:evaluationResult a owl:ObjectProperty ;
+    rdfs:label "evaluation result"@en ;
+    rdfs:domain prov:Bundle ;
+    rdfs:range beam:EvaluationResult ;
+    rdfs:comment "Relates a provenance bundle to the evaluation result it contains."@en .
+
+beam:implement a owl:ObjectProperty ;
+    rdfs:label "implement"@en ;
+    rdfs:domain beam:System ;
+    rdfs:range beam:DesignPattern ;
+    rdfs:comment "Relates a System to the design pattern it implements."@en .
+
+# ---------------------------------------------------------------
+# Datatype properties
+# ---------------------------------------------------------------
+beam:impact a owl:DatatypeProperty ;
+    rdfs:label "impact"@en ;
+    rdfs:domain beamr:Risk ;
+    rdfs:range xsd:string ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "The impact level of a risk, as free text (e.g. High, Medium, Low)."@en .
+
+beam:likelihood a owl:DatatypeProperty ;
+    rdfs:label "likelihood"@en ;
+    rdfs:domain beamr:Risk ;
+    rdfs:range xsd:string ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "The likelihood of a risk, as free text (e.g. High, Medium, Low)."@en .
+
+beam:meetsSuccessCriteria a owl:DatatypeProperty ;
+    rdfs:label "meets success criteria"@en ;
+    rdfs:domain beam:EvaluationResult ;
+    rdfs:range xsd:boolean ;
+    dct:created "2026-10-22"^^xsd:date ;
+    rdfs:comment "Whether an evaluation result meets its success criteria."@en .
+
+beam:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:domain beam:System ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A free-text description of a system."@en .

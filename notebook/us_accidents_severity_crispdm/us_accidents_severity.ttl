@@ -1,0 +1,276 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr071/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "US Accidents Severity"@en ;
+    beam:hasBusinessObjective res:prioritizeHighImpactAccidents ;
+    beam:hasStakeholder res:ben_barth,
+        res:gerson_gjoni ;
+    beam:hasSystem res:bi2025_pipeline .
+
+res:alertRate a beam:EvaluationMetric ;
+    rdfs:label "Alert Rate"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 30.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of all test accidents predicted as severity 3 or 4, i.e. the alerts operators would receive."@en .
+
+res:ben_barth a beam:Stakeholder ;
+    foaf:familyName "Barth" ;
+    foaf:givenName "Ben" .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Accident Impact Triage"@en ;
+    beam:description "A state Traffic Management Center receives accident reports in real time: location, time, weather and road features. Operators currently handle them in order of arrival, so accidents that will block traffic for hours often get the same first response as minor ones. The center wants a decision-support tool that estimates each accident's expected traffic impact (Severity 1–4) at the moment it is reported, so operators can prioritize dispatch, signage and rerouting alerts. The model only supports operators; humans make the final decisions."@en ;
+    beam:hasData res:biasReport,
+        res:cleanAccidents,
+        res:featureData,
+        res:rawAccidents,
+        res:testData,
+        res:testPrediction,
+        res:trainData,
+        res:tuningResults,
+        res:usAccidentsCSV,
+        res:validationData ;
+    beam:hasModel res:severityModel ;
+    beam:hasProcess res:biasAnalysis,
+        res:dataCleaning,
+        res:dataIngestion,
+        res:dataSplitting,
+        res:deploymentRecommendation,
+        res:featureEngineering,
+        res:finalModelTraining,
+        res:hyperparameterTuning,
+        res:testEvaluation ;
+    beam:hasTechnicalObjective res:predictAccidentSeverity ;
+    beam:hasTechnicalRisk res:dataDrift,
+        res:missedSevereAccidents,
+        res:regionalPerformanceBias ;
+    beam:profileMetric beam:maximum,
+        beam:mean,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:dataDrift a beamr:Risk ;
+    rdfs:label "Data Drift"@en ;
+    beam:impact "Medium" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:recentF1DropIsAtMost005 ;
+    rdfs:comment "Data drift over time. Data sources and reporting changed between 2016 and 2023."@en .
+
+res:gerson_gjoni a beam:Stakeholder ;
+    foaf:familyName "Gjoni" ;
+    foaf:givenName "Gerson" .
+
+res:highImpactAlertRateAtMost30Percent a beam:SuccessCriteria ;
+    rdfs:label "High Impact Alert Rate at most 30 percent"@en ;
+    beam:evaluationMetric res:alertRate ;
+    rdfs:comment "at most 30 % of all accidents are flagged as high-impact, so alerts don't flood operators."@en .
+
+res:highImpactRecall a beam:EvaluationMetric ;
+    rdfs:label "High Impact Recall"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 75.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of test accidents with true severity 3–4 that the model predicts as 3 or 4. Measured on the test set as a stand-in for the business criterion."@en .
+
+res:highImpactRecallAtLeast75Percent a beam:SuccessCriteria ;
+    rdfs:label "High Impact Recall at least 75 percent"@en ;
+    beam:evaluationMetric res:highImpactRecall ;
+    rdfs:comment "at least 75 % of high-impact accidents (severity 3–4) are flagged at report time."@en .
+
+res:macroF1 a beam:EvaluationMetric ;
+    rdfs:label "Macro F1"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 0.5 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Unweighted mean of the per-class F1 scores for severities 1–4 on the test set."@en .
+
+res:macroF1IsAtLeast050 a beam:SuccessCriteria ;
+    rdfs:label "Macro F1 is at least 0.50"@en ;
+    beam:evaluationMetric res:macroF1 ;
+    rdfs:comment "Macro-F1 ≥ 0.50 on the test set."@en .
+
+res:missedSevereAccidents a beamr:Risk ;
+    rdfs:label "Missed Severe Accidents"@en ;
+    beam:impact "High" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:severity4RecallIsAtLeast50Percent ;
+    rdfs:comment "Severe accidents predicted as minor, so responders arrive late."@en .
+
+res:predictAccidentSeverity a beam:TechnicalObjective ;
+    rdfs:label "Predict Accident Severity"@en ;
+    beam:contributesTo res:prioritizeHighImpactAccidents ;
+    beam:successCriteria res:macroF1IsAtLeast050,
+        res:severity4RecallIsAtLeast50Percent ;
+    rdfs:comment "Predict accident severity (1–4) at report time, using only information available when the accident is reported (no end time, no length of the affected road, no description text). It supports BO."@en .
+
+res:recentF1Drop a beam:EvaluationMetric ;
+    rdfs:label "Recent F1 Drop"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 0.05 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Overall test macro-F1 minus macro-F1 on 2022–2023 test accidents. Positive means worse on recent data."@en .
+
+res:recentF1DropIsAtMost005 a beam:SuccessCriteria ;
+    rdfs:label "Recent F1 Drop is at most 0.05"@en ;
+    beam:evaluationMetric res:recentF1Drop ;
+    rdfs:comment "macro-F1 on 2022–2023 accidents is at most 0.05 below the overall test macro-F1."@en .
+
+res:regionalF1Gap a beam:EvaluationMetric ;
+    rdfs:label "Regional F1 Gap"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 0.1 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Highest minus lowest macro-F1 across the four US Census regions (Northeast, Midwest, South, West) on the test set."@en .
+
+res:regionalF1GapIsAtMost010 a beam:SuccessCriteria ;
+    rdfs:label "Regional F1 Gap is at most 0.10"@en ;
+    beam:evaluationMetric res:regionalF1Gap ;
+    rdfs:comment "the macro-F1 gap between US regions (Northeast, Midwest, South, West) is ≤ 0.10."@en .
+
+res:regionalPerformanceBias a beamr:Risk ;
+    rdfs:label "Regional Performance Bias"@en ;
+    beam:impact "Medium" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:regionalF1GapIsAtMost010 ;
+    rdfs:comment "Unequal performance across regions. Coverage differs between states, so some regions get worse predictions."@en .
+
+res:severity4Recall a beam:EvaluationMetric ;
+    rdfs:label "Severity 4 Recall"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 50.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of true severity-4 test accidents predicted as severity 4."@en .
+
+res:deploymentRecommendation a beam:Process ;
+    rdfs:label "Deployment Recommendation"@en ;
+    beam:use res:biasReport .
+
+res:prioritizeHighImpactAccidents a beam:BusinessObjective ;
+    rdfs:label "Prioritize High Impact Accidents"@en ;
+    beam:successCriteria res:highImpactAlertRateAtMost30Percent,
+        res:highImpactRecallAtLeast75Percent ;
+    rdfs:comment "Prioritize high-impact accidents. Respond faster to accidents with large traffic impact while keeping operator workload manageable."@en .
+
+res:severity4RecallIsAtLeast50Percent a beam:SuccessCriteria ;
+    rdfs:label "Severity 4 Recall is at least 50 percent"@en ;
+    beam:evaluationMetric res:severity4Recall ;
+    rdfs:comment "Severity-4 recall ≥ 50 %."@en .
+
+res:usAccidentsCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "US Accidents CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "Countrywide US traffic accident records Feb 2016–Mar 2023 (7.7M rows, 46 columns), Moosavi et al. 2019; we use a reproducible severity-stratified sample."@en ;
+    sc:license <https://creativecommons.org/licenses/by-nc-sa/4.0/> ;
+    sc:name "US_Accidents_2016_2023"@en ;
+    sc:url <https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents> .
+
+res:biasAnalysis a beam:Infer ;
+    rdfs:label "Bias Analysis"@en ;
+    beam:produce res:biasReport ;
+    beam:use res:testPrediction .
+
+res:biasReport a beam:Data ;
+    rdfs:label "Bias Report"@en ;
+    beam:producedBy res:biasAnalysis ;
+    beam:usedBy res:deploymentRecommendation .
+
+res:cleanAccidents a beam:Data ;
+    rdfs:label "Clean Accidents"@en ;
+    beam:producedBy res:dataCleaning ;
+    beam:usedBy res:featureEngineering .
+
+res:dataCleaning a beam:Transform ;
+    rdfs:label "Data Cleaning"@en ;
+    beam:produce res:cleanAccidents ;
+    beam:use res:rawAccidents .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawAccidents ;
+    beam:use res:usAccidentsCSV .
+
+res:featureData a beam:Data ;
+    rdfs:label "Feature Data"@en ;
+    beam:producedBy res:featureEngineering ;
+    beam:usedBy res:dataSplitting .
+
+res:featureEngineering a beam:Engineer ;
+    rdfs:label "Feature Engineering"@en ;
+    beam:produce res:featureData ;
+    beam:use res:cleanAccidents .
+
+res:rawAccidents a beam:Data ;
+    rdfs:label "Raw Accidents"@en ;
+    beam:producedBy res:dataIngestion ;
+    beam:usedBy res:dataCleaning .
+
+res:severityModel a beam:Model ;
+    rdfs:label "Severity Model"@en ;
+    beam:producedBy res:finalModelTraining ;
+    beam:usedBy res:testEvaluation .
+
+res:testData a beam:Data ;
+    rdfs:label "Test Data"@en ;
+    beam:producedBy res:dataSplitting ;
+    beam:usedBy res:testEvaluation .
+
+res:testPrediction a beam:Data ;
+    rdfs:label "Test Prediction"@en ;
+    beam:producedBy res:testEvaluation ;
+    beam:usedBy res:biasAnalysis .
+
+res:tuningResults a beam:Data ;
+    rdfs:label "Tuning Results"@en ;
+    beam:producedBy res:hyperparameterTuning ;
+    beam:usedBy res:finalModelTraining .
+
+res:hyperparameterTuning a beam:Train ;
+    rdfs:label "Hyperparameter Tuning"@en ;
+    beam:produce res:tuningResults ;
+    beam:use res:trainData,
+        res:validationData .
+
+res:testEvaluation a beam:Infer ;
+    rdfs:label "Test Evaluation"@en ;
+    beam:produce res:testPrediction ;
+    beam:use res:severityModel,
+        res:testData .
+
+res:trainData a beam:Data ;
+    rdfs:label "Train Data"@en ;
+    beam:producedBy res:dataSplitting ;
+    beam:usedBy res:finalModelTraining,
+        res:hyperparameterTuning .
+
+res:validationData a beam:Data ;
+    rdfs:label "Validation Data"@en ;
+    beam:producedBy res:dataSplitting ;
+    beam:usedBy res:finalModelTraining,
+        res:hyperparameterTuning .
+
+res:dataSplitting a beam:Transform ;
+    rdfs:label "Data Splitting"@en ;
+    beam:produce res:testData,
+        res:trainData,
+        res:validationData ;
+    beam:use res:featureData .
+
+res:finalModelTraining a beam:Train ;
+    rdfs:label "Final Model Training"@en ;
+    beam:produce res:severityModel ;
+    beam:use res:trainData,
+        res:tuningResults,
+        res:validationData .
+

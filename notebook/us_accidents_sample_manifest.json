@@ -1,0 +1,45 @@
+{
+  "source": {
+    "dataset": "US Accidents (2016-2023), Moosavi et al.",
+    "url": "https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "file": "US_Accidents_March23.csv",
+    "sha256": "e3e9f962e3e2289db1bdce91623abbcf9ba4d7bfc1adb091c8aeee6c2639d204",
+    "rows": 7728394,
+    "rows_per_severity": {
+      "1": 67366,
+      "2": 6156981,
+      "3": 1299337,
+      "4": 204710
+    }
+  },
+  "method": "Stratified by Severity, proportional allocation with largest-remainder rounding; within each class the records with the smallest BLAKE2b-64(SALT + ID) keys; samples nested; rows copied verbatim in original order.",
+  "salt": "us-accidents-sample-v1",
+  "created": "2026-12-05T11:44:24+00:00",
+  "python": "3.12.16",
+  "pandas": "2.3.3",
+  "samples": [
+    {
+      "file": "us_accidents_sample_50k.csv",
+      "rows": 50000,
+      "rows_per_severity": {
+        "1": 436,
+        "2": 39834,
+        "3": 8406,
+        "4": 1324
+      },
+      "sha256": "a79b2d595131c5f945cf5dc2d9182fe7d56524267cbdbab0309630d70f70f28e"
+    },
+    {
+      "file": "us_accidents_sample_100k.csv",
+      "rows": 100000,
+      "rows_per_severity": {
+        "1": 872,
+        "2": 79667,
+        "3": 16812,
+        "4": 2649
+      },
+      "sha256": "2e56ed3b386293eb6aedb9bdfab394f7bdf9da42a98278e9ead0c6945fcf7112"
+    }
+  ]
+}
