@@ -1,0 +1,23 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr071/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_2502f5ebf5cc_compile_results
+    a prov:Activity ;
+    rdfs:label "Compile results"@en ;
+    prov:startedAtTime "2026-12-11T13:22:49+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T13:22:49+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.000519"^^xsd:decimal ;
+    prov:used res:exec_2502f5ebf5cc_rawAccidents, res:exec_2502f5ebf5cc_cleanAccidents, res:exec_2502f5ebf5cc_featureData ;
+    prov:wasAssociatedWith res:exec_2502f5ebf5cc_environment ;
+    rdfs:comment "phase: -; status: ok"@en .
+

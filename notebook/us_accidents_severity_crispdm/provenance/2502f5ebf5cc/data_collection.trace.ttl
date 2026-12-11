@@ -1,0 +1,230 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr071/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_2502f5ebf5cc_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-11T13:22:11+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T13:22:12+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:ben_barth, res:gerson_gjoni, res:exec_2502f5ebf5cc_environment ;
+    prov:used res:exec_2502f5ebf5cc_usAccidentsCSV_file .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "us_accidents_sample_100k.csv" ;
+    sc:contentSize "39561911 B" ;
+    sc:sha256 "2e56ed3b386293eb6aedb9bdfab394f7bdf9da42a98278e9ead0c6945fcf7112" ;
+    sc:encodingFormat "text/csv" ;
+    cr:recordSet res:exec_2502f5ebf5cc_usAccidentsCSV_file_records ;
+    rdfs:comment "Source: US Accidents (2016-2023), Moosavi et al. (2019), https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents, license CC BY-NC-SA 4.0. Full file US_Accidents_March23.csv: 7,728,394 rows x 46 columns, SHA-256 e3e9f962e3e2289db1bdce91623abbcf9ba4d7bfc1adb091c8aeee6c2639d204."@en ;
+    rdfs:comment "Collection: the records were gathered by the dataset authors from streaming traffic-incident APIs (columns Source1-Source3) that broadcast events from US/state departments of transportation, law enforcement, traffic cameras and road sensors, Feb 2016 - Mar 2023, 49 states; enriched with weather observations of the nearest airport station and points of interest from OpenStreetMap. Severity (1-4) is the impact on traffic (delay), not the severity of injuries."@en ;
+    rdfs:comment "Sampling: the full file (3 GB) is too large to profile in every run, so we use a reproducible sample made once with scripts/sample_us_accidents.py: Stratified by Severity, proportional allocation with largest-remainder rounding; within each class the records with the smallest BLAKE2b-64(SALT + ID) keys; samples nested; rows copied verbatim in original order. Salt 'us-accidents-sample-v1'. This run uses us_accidents_sample_100k.csv (100,000 rows, per severity {'1': 872, '2': 79667, '3': 16812, '4': 2649}, SHA-256 2e56ed3b386293eb6aedb9bdfab394f7bdf9da42a98278e9ead0c6945fcf7112). The 50k sample is a subset of the 100k sample."@en .
+
+res:usAccidentsCSV
+    sc:distribution res:exec_2502f5ebf5cc_usAccidentsCSV_file .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_ID_1, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Source_2, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Severity_3, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Start_Time_4, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_End_Time_5, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Start_Lat_6, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Start_Lng_7, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_End_Lat_8, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_End_Lng_9, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Distance_mi_10, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Description_11, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Street_12, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_City_13, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_County_14, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_State_15, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Zipcode_16, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Country_17, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Timezone_18, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Airport_Code_19, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Weather_Timestamp_20, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Temperature_F_21, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Wind_Chill_F_22, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Humidity_23, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Pressure_in_24, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Visibility_mi_25, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Wind_Direction_26, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Wind_Speed_mph_27, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Precipitation_in_28, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Weather_Condition_29, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Amenity_30, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Bump_31, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Crossing_32, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Give_Way_33, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Junction_34, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_No_Exit_35, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Railway_36, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Roundabout_37, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Station_38, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Stop_39, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Traffic_Calming_40, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Traffic_Signal_41, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Turning_Loop_42, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Sunrise_Sunset_43, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Civil_Twilight_44, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Nautical_Twilight_45, res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Astronomical_Twilight_46 .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_ID_1
+    a cr:Field ;
+    sc:name "ID" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Source_2
+    a cr:Field ;
+    sc:name "Source" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Severity_3
+    a cr:Field ;
+    sc:name "Severity" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Start_Time_4
+    a cr:Field ;
+    sc:name "Start_Time" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_End_Time_5
+    a cr:Field ;
+    sc:name "End_Time" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Start_Lat_6
+    a cr:Field ;
+    sc:name "Start_Lat" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Start_Lng_7
+    a cr:Field ;
+    sc:name "Start_Lng" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_End_Lat_8
+    a cr:Field ;
+    sc:name "End_Lat" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_End_Lng_9
+    a cr:Field ;
+    sc:name "End_Lng" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Distance_mi_10
+    a cr:Field ;
+    sc:name "Distance(mi)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Description_11
+    a cr:Field ;
+    sc:name "Description" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Street_12
+    a cr:Field ;
+    sc:name "Street" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_City_13
+    a cr:Field ;
+    sc:name "City" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_County_14
+    a cr:Field ;
+    sc:name "County" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_State_15
+    a cr:Field ;
+    sc:name "State" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Zipcode_16
+    a cr:Field ;
+    sc:name "Zipcode" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Country_17
+    a cr:Field ;
+    sc:name "Country" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Timezone_18
+    a cr:Field ;
+    sc:name "Timezone" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Airport_Code_19
+    a cr:Field ;
+    sc:name "Airport_Code" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Weather_Timestamp_20
+    a cr:Field ;
+    sc:name "Weather_Timestamp" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Temperature_F_21
+    a cr:Field ;
+    sc:name "Temperature(F)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Wind_Chill_F_22
+    a cr:Field ;
+    sc:name "Wind_Chill(F)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Humidity_23
+    a cr:Field ;
+    sc:name "Humidity(%)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Pressure_in_24
+    a cr:Field ;
+    sc:name "Pressure(in)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Visibility_mi_25
+    a cr:Field ;
+    sc:name "Visibility(mi)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Wind_Direction_26
+    a cr:Field ;
+    sc:name "Wind_Direction" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Wind_Speed_mph_27
+    a cr:Field ;
+    sc:name "Wind_Speed(mph)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Precipitation_in_28
+    a cr:Field ;
+    sc:name "Precipitation(in)" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Weather_Condition_29
+    a cr:Field ;
+    sc:name "Weather_Condition" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Amenity_30
+    a cr:Field ;
+    sc:name "Amenity" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Bump_31
+    a cr:Field ;
+    sc:name "Bump" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Crossing_32
+    a cr:Field ;
+    sc:name "Crossing" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Give_Way_33
+    a cr:Field ;
+    sc:name "Give_Way" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Junction_34
+    a cr:Field ;
+    sc:name "Junction" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_No_Exit_35
+    a cr:Field ;
+    sc:name "No_Exit" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Railway_36
+    a cr:Field ;
+    sc:name "Railway" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Roundabout_37
+    a cr:Field ;
+    sc:name "Roundabout" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Station_38
+    a cr:Field ;
+    sc:name "Station" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Stop_39
+    a cr:Field ;
+    sc:name "Stop" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Traffic_Calming_40
+    a cr:Field ;
+    sc:name "Traffic_Calming" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Traffic_Signal_41
+    a cr:Field ;
+    sc:name "Traffic_Signal" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Turning_Loop_42
+    a cr:Field ;
+    sc:name "Turning_Loop" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Sunrise_Sunset_43
+    a cr:Field ;
+    sc:name "Sunrise_Sunset" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Civil_Twilight_44
+    a cr:Field ;
+    sc:name "Civil_Twilight" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Nautical_Twilight_45
+    a cr:Field ;
+    sc:name "Nautical_Twilight" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_field_Astronomical_Twilight_46
+    a cr:Field ;
+    sc:name "Astronomical_Twilight" .
+
+res:exec_2502f5ebf5cc_usAccidentsCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_usAccidentsCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "100000"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_data_collection .
+

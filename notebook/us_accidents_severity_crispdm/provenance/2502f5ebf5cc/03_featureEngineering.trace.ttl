@@ -1,0 +1,897 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr071/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_2502f5ebf5cc_03_featureEngineering
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Feature Engineering"@en ;
+    pplan:correspondsToStep res:featureEngineering ;
+    prov:startedAtTime "2026-12-11T13:22:26+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T13:22:27+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.456734"^^xsd:decimal ;
+    prov:used res:exec_2502f5ebf5cc_cleanAccidents ;
+    prov:wasAssociatedWith res:ben_barth, res:exec_2502f5ebf5cc_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "3a: derived attributes: hour, weekday, month, is_weekend, is_rush_hour (weekdays 7-9 h and 16-18 h), is_night (from Sunrise_Sunset) from the report time; road_class (interstate / highway / local) from the street name with regular expressions; weather_group (7 groups from 80+ Weather_Condition values) and is_windy; poi_count (number of points of interest); region (US Census region from State). road_class is the most promising: 51% of severity-3 but only 20% of severity-2 accidents are on interstates, and 73% of severity-1 accidents on local roads."@en ;
+    rdfs:comment "3a: model inputs (32): Start_Lat, Start_Lng, Temperature(F), Humidity(%), Pressure(in), Visibility(mi), Wind_Speed(mph), Precipitation(in), hour, weekday, month, poi_count, Amenity, Bump, Crossing, Give_Way, Junction, No_Exit, Railway, Roundabout, Station, Stop, Traffic_Calming, Traffic_Signal, is_weekend, is_rush_hour, is_night, is_windy, State, road_class, weather_group, Wind_Direction. Removed after deriving: Street, City, County, Zipcode (high cardinality, replaced by road_class and State), Airport_Code and Timezone (redundant with State/location), Weather_Condition (replaced by weather_group), Sunrise_Sunset (replaced by is_night). Kept for analysis only: Source, year, region, Sunrise_Sunset, Start_Time (Source and year: see Data Cleaning; region and Sunrise_Sunset: subgroups for the bias analysis; Start_Time: time-based checks)."@en ;
+    rdfs:comment "3a: reason for the re-run: the road_class rule did not recognise interstate numbers with a letter suffix (e.g. I-35E, I-35W) and labelled them as local roads; the regular expression now accepts the suffix."@en ;
+    rdfs:comment "3c: further derived attributes considered: public holiday flag, school holidays; distance to the nearest city centre (urban/rural) from the coordinates; interactions such as rain x night or rush hour x interstate; spatial clusters of accident hot spots (density of past accidents per road segment); historical accident rate per road segment; text features from Description (not allowed: post-event). Not applied for now because tree-based models can learn interactions themselves and hot-spot features need careful time-aware computation to avoid leakage; candidates for a later iteration."@en ;
+    rdfs:comment "3d: useful external data (not integrated): traffic volume per road segment (AADT, FHWA Highway Performance Monitoring System) - impact depends on how busy the road is; road attributes from OpenStreetMap (lanes, speed limit, road type) - more precise than the street-name rule; US federal and state holidays; population density per county (US Census) for urban/rural; weather radar/NOAA stations closer than the airport; the definitions of severity of each data source (from the dataset authors) to harmonise the labels; incident response data (lane closures) for a better ground truth."@en .
+
+res:exec_2502f5ebf5cc_featureData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:featureData ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering ;
+    prov:wasDerivedFrom res:exec_2502f5ebf5cc_cleanAccidents ;
+    prov:generatedAtTime "2026-12-11T13:22:27+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_2502f5ebf5cc_featureData_records ;
+    sc:sha256 "8bb51e789cb57f88f42a43261d2bcf24bc7cf3f7beab612ee0c7329a99821eeb" .
+
+res:exec_2502f5ebf5cc_featureData_records
+    a cr:RecordSet ;
+    cr:field res:exec_2502f5ebf5cc_featureData_field_Start_Lat, res:exec_2502f5ebf5cc_featureData_field_Start_Lng, res:exec_2502f5ebf5cc_featureData_field_Temperature_F, res:exec_2502f5ebf5cc_featureData_field_Humidity, res:exec_2502f5ebf5cc_featureData_field_Pressure_in, res:exec_2502f5ebf5cc_featureData_field_Visibility_mi, res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph, res:exec_2502f5ebf5cc_featureData_field_Precipitation_in, res:exec_2502f5ebf5cc_featureData_field_hour, res:exec_2502f5ebf5cc_featureData_field_weekday, res:exec_2502f5ebf5cc_featureData_field_month, res:exec_2502f5ebf5cc_featureData_field_poi_count, res:exec_2502f5ebf5cc_featureData_field_Amenity, res:exec_2502f5ebf5cc_featureData_field_Bump, res:exec_2502f5ebf5cc_featureData_field_Crossing, res:exec_2502f5ebf5cc_featureData_field_Give_Way, res:exec_2502f5ebf5cc_featureData_field_Junction, res:exec_2502f5ebf5cc_featureData_field_No_Exit, res:exec_2502f5ebf5cc_featureData_field_Railway, res:exec_2502f5ebf5cc_featureData_field_Roundabout, res:exec_2502f5ebf5cc_featureData_field_Station, res:exec_2502f5ebf5cc_featureData_field_Stop, res:exec_2502f5ebf5cc_featureData_field_Traffic_Calming, res:exec_2502f5ebf5cc_featureData_field_Traffic_Signal, res:exec_2502f5ebf5cc_featureData_field_is_weekend, res:exec_2502f5ebf5cc_featureData_field_is_rush_hour, res:exec_2502f5ebf5cc_featureData_field_is_night, res:exec_2502f5ebf5cc_featureData_field_is_windy, res:exec_2502f5ebf5cc_featureData_field_State, res:exec_2502f5ebf5cc_featureData_field_road_class, res:exec_2502f5ebf5cc_featureData_field_weather_group, res:exec_2502f5ebf5cc_featureData_field_Wind_Direction, res:exec_2502f5ebf5cc_featureData_field_Source, res:exec_2502f5ebf5cc_featureData_field_year, res:exec_2502f5ebf5cc_featureData_field_region, res:exec_2502f5ebf5cc_featureData_field_Sunrise_Sunset, res:exec_2502f5ebf5cc_featureData_field_Start_Time, res:exec_2502f5ebf5cc_featureData_field_Severity .
+
+res:exec_2502f5ebf5cc_featureData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "99976"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lat
+    a cr:Field ;
+    sc:name "Start_Lat" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lat_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lat ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lat_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lat ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "24.574831"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lat_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lat ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "48.998241"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lat_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lat ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "36.230266778455174"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lat_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lat ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "5.075590183728159"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lng
+    a cr:Field ;
+    sc:name "Start_Lng" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lng_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lng ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lng_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lng ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-124.484421"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lng_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lng ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "-68.456524"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lng_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lng ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-94.80250901988266"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Lng_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Lng ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "17.40192843059588"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Temperature_F
+    a cr:Field ;
+    sc:name "Temperature(F)" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Temperature_F_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Temperature_F ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2126"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Temperature_F_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Temperature_F ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-35.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Temperature_F_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Temperature_F ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "116.6"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Temperature_F_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Temperature_F ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "61.71250996423096"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Temperature_F_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Temperature_F ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "18.9769676339774"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Humidity
+    a cr:Field ;
+    sc:name "Humidity(%)" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Humidity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Humidity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2261"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Humidity_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Humidity ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Humidity_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Humidity ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Humidity_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Humidity ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "64.8322570741442"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Humidity_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Humidity ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "22.888810261733592"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Pressure_in
+    a cr:Field ;
+    sc:name "Pressure(in)" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Pressure_in_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Pressure_in ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1817"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Pressure_in_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Pressure_in ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "19.76"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Pressure_in_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Pressure_in ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "30.87"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Pressure_in_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Pressure_in ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "29.536964313002372"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Pressure_in_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Pressure_in ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1.0045885568351345"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Visibility_mi
+    a cr:Field ;
+    sc:name "Visibility(mi)" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Visibility_mi_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Visibility_mi ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2370"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Visibility_mi_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Visibility_mi ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Visibility_mi_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Visibility_mi ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "50.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Visibility_mi_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Visibility_mi ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "9.081796815769522"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Visibility_mi_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Visibility_mi ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "2.6030128380383712"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph
+    a cr:Field ;
+    sc:name "Wind_Speed(mph)" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "7412"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "93.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7.657506157901559"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Wind_Speed_mph ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "5.275032367092845"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Precipitation_in
+    a cr:Field ;
+    sc:name "Precipitation(in)" ;
+    cr:dataType sc:Float .
+
+res:exec_2502f5ebf5cc_featureData_field_Precipitation_in_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Precipitation_in ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "28522"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Precipitation_in_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Precipitation_in ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Precipitation_in_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Precipitation_in ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1.97"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Precipitation_in_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Precipitation_in ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.007412181263470204"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Precipitation_in_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Precipitation_in ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.047981492782486666"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_hour
+    a cr:Field ;
+    sc:name "hour" ;
+    cr:dataType sc:Integer .
+
+res:exec_2502f5ebf5cc_featureData_field_hour_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_hour ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_hour_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_hour ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_hour_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_hour ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "23"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_hour_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_hour ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "12.3442326158278"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_hour_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_hour ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "5.462679064424624"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_weekday
+    a cr:Field ;
+    sc:name "weekday" ;
+    cr:dataType sc:Integer .
+
+res:exec_2502f5ebf5cc_featureData_field_weekday_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_weekday ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_weekday_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_weekday ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_weekday_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_weekday ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_weekday_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_weekday ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.5958930143234378"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_weekday_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_weekday ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1.8058798512708754"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_month
+    a cr:Field ;
+    sc:name "month" ;
+    cr:dataType sc:Integer .
+
+res:exec_2502f5ebf5cc_featureData_field_month_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_month ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_month_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_month ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_month_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_month ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_month_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_month ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "6.737406977674642"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_month_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_month ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3.6363219278743335"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_poi_count
+    a cr:Field ;
+    sc:name "poi_count" ;
+    cr:dataType sc:Integer .
+
+res:exec_2502f5ebf5cc_featureData_field_poi_count_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_poi_count ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_poi_count_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_poi_count ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_poi_count_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_poi_count ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_poi_count_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_poi_count ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.4208710090421701"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_poi_count_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_poi_count ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.7387262921129794"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Amenity
+    a cr:Field ;
+    sc:name "Amenity" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Amenity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Amenity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Bump
+    a cr:Field ;
+    sc:name "Bump" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Bump_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Bump ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Crossing
+    a cr:Field ;
+    sc:name "Crossing" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Crossing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Crossing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Give_Way
+    a cr:Field ;
+    sc:name "Give_Way" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Give_Way_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Give_Way ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Junction
+    a cr:Field ;
+    sc:name "Junction" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Junction_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Junction ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_No_Exit
+    a cr:Field ;
+    sc:name "No_Exit" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_No_Exit_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_No_Exit ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Railway
+    a cr:Field ;
+    sc:name "Railway" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Railway_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Railway ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Roundabout
+    a cr:Field ;
+    sc:name "Roundabout" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Roundabout_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Roundabout ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Station
+    a cr:Field ;
+    sc:name "Station" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Station_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Station ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Stop
+    a cr:Field ;
+    sc:name "Stop" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Stop_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Stop ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Traffic_Calming
+    a cr:Field ;
+    sc:name "Traffic_Calming" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Traffic_Calming_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Traffic_Calming ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Traffic_Signal
+    a cr:Field ;
+    sc:name "Traffic_Signal" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_Traffic_Signal_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Traffic_Signal ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_is_weekend
+    a cr:Field ;
+    sc:name "is_weekend" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_is_weekend_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_is_weekend ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_is_rush_hour
+    a cr:Field ;
+    sc:name "is_rush_hour" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_is_rush_hour_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_is_rush_hour ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_is_night
+    a cr:Field ;
+    sc:name "is_night" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_is_night_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_is_night ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "322"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_is_windy
+    a cr:Field ;
+    sc:name "is_windy" ;
+    cr:dataType sc:Boolean .
+
+res:exec_2502f5ebf5cc_featureData_field_is_windy_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_is_windy ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_State
+    a cr:Field ;
+    sc:name "State" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_State_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_State ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_road_class
+    a cr:Field ;
+    sc:name "road_class" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_road_class_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_road_class ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_weather_group
+    a cr:Field ;
+    sc:name "weather_group" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_weather_group_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_weather_group ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2262"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Direction
+    a cr:Field ;
+    sc:name "Wind_Direction" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_Wind_Direction_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Wind_Direction ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2262"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Source
+    a cr:Field ;
+    sc:name "Source" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_Source_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Source ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_year
+    a cr:Field ;
+    sc:name "year" ;
+    cr:dataType sc:Integer .
+
+res:exec_2502f5ebf5cc_featureData_field_year_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_year ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_year_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_year ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "2016"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_year_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_year ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2023"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_year_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_year ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2019.9024065775786"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_year_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_year ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1.9129774385612748"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_region
+    a cr:Field ;
+    sc:name "region" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_region_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_region ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Sunrise_Sunset
+    a cr:Field ;
+    sc:name "Sunrise_Sunset" ;
+    cr:dataType sc:Text .
+
+res:exec_2502f5ebf5cc_featureData_field_Sunrise_Sunset_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Sunrise_Sunset ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "322"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Time
+    a cr:Field ;
+    sc:name "Start_Time" ;
+    cr:dataType sc:DateTime .
+
+res:exec_2502f5ebf5cc_featureData_field_Start_Time_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Start_Time ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Severity
+    a cr:Field ;
+    sc:name "Severity" ;
+    cr:dataType sc:Integer .
+
+res:exec_2502f5ebf5cc_featureData_field_Severity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Severity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Severity_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Severity ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Severity_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Severity ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Severity_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Severity ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.2124309834360245"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
+res:exec_2502f5ebf5cc_featureData_field_Severity_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_2502f5ebf5cc_featureData_field_Severity ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.487589318559944"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_2502f5ebf5cc_03_featureEngineering .
+
